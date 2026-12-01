@@ -1,0 +1,362 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: #1f2937;
+    background-color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #c92a2a;
+    color: #ffffff;
+  }
+}
+
+/* ==========================================================================
+   Dynamic Motion, Infinite Marquee, Slider Transitions & Moving Elements
+   ========================================================================== */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Scroll Reveal Variants */
+.sr-base {
+  will-change: transform, opacity;
+  transition-property: transform, opacity, filter;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+.sr-hidden-up {
+  opacity: 0;
+  transform: translate3d(0, 38px, 0);
+}
+
+.sr-hidden-down {
+  opacity: 0;
+  transform: translate3d(0, -32px, 0);
+}
+
+.sr-hidden-left {
+  opacity: 0;
+  transform: translate3d(-44px, 0, 0);
+}
+
+.sr-hidden-right {
+  opacity: 0;
+  transform: translate3d(44px, 0, 0);
+}
+
+.sr-hidden-zoom {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0) scale(0.93);
+}
+
+.sr-hidden-blur {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate3d(0, 24px, 0) scale(0.97);
+}
+
+.sr-visible {
+  opacity: 1 !important;
+  filter: blur(0px) !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+/* Floating & Levitation Keyframes */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes float-delayed {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 6s ease-in-out 1.2s infinite;
+}
+
+/* Infinite Smooth Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hero Slide Entrance */
+@keyframes hero-slide-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24px, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-slide {
+  animation: hero-slide-in 0.65s var(--ease-out-expo) forwards;
+}
+
+/* Hero Progress Bar Fill */
+@keyframes slide-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-slide-progress {
+  transform-origin: left;
+  animation: slide-progress 6s linear forwards;
+}
+
+/* Glowing CTA Pulse */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.35), 0 8px 10px -6px rgba(245, 158, 11, 0.2);
+  }
+  50% {
+    box-shadow: 0 18px 38px -3px rgba(245, 158, 11, 0.6), 0 10px 15px -5px rgba(245, 158, 11, 0.4);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.8s infinite ease-in-out;
+}
+
+/* Electric Current Flow along Hero Lightning Divider */
+@keyframes electric-flow {
+  0% {
+    stroke-dashoffset: 1600;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-electric-bolt {
+  stroke-dasharray: 140 660;
+  animation: electric-flow 3.4s linear infinite;
+}
+
+/* Button Shimmer Sweep */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmer-sweep 0.75s var(--ease-out-quint);
+}
+
+/* Interactive Card Micro-Interaction */
+.pro-card-hover {
+  transition: transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo), border-color 0.35s ease;
+}
+
+.pro-card-hover:hover {
+  transform: translate3d(0, -8px, 0);
+  box-shadow: 0 22px 45px -12px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(245, 158, 11, 0.4);
+}
+
+/* Subtle Background Grid Pattern */
+.bg-tech-grid {
+  background-image: radial-gradient(rgba(245, 158, 11, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Electrical Circuit Line Draw on Scroll Reveal */
+.circuit-line {
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.9s var(--ease-out-expo) 0.2s;
+}
+
+.sr-visible .circuit-line {
+  transform: scaleX(1);
+}
+
+/* Electric Spark Glow Ring on Hover for Circular Icons */
+.electric-icon-glow {
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+}
+
+.group:hover .electric-icon-glow {
+  transform: scale(1.12) rotate(6deg);
+  box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.18), 0 0 22px rgba(245, 158, 11, 0.65);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s var(--ease-out-expo) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sr-base {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .animate-float-slow,
+  .animate-float-delayed,
+  .animate-electric-bolt,
+  .animate-pulse-glow,
+  .animate-marquee,
+  .animate-hero-slide,
+  .animate-slide-progress,
+  .loader {
+    animation: none !important;
+  }
+}
+
+/* Custom Hanging Lamp Page Loader */
+.loader {
+  --color-1: #FFFFFF;
+  --color-2: #FFE700;
+  --size: 2.35px;
+
+  display: block;
+  width: calc(4 * var(--size));
+  height: calc(86 * var(--size));
+  background: var(--color-1);
+  margin: auto;
+  position: relative;
+  animation:
+    shake 1s linear infinite alternate,
+    lightup 1s linear infinite;
+  transform-origin: 0 0;
+}
+
+.loader::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  width: calc(32 * var(--size));
+  height: calc(16 * var(--size));
+  box-sizing: border-box;
+  border: calc(5 * var(--size)) solid var(--color-2);
+  border-top: none;
+  border-radius: 0 0 calc(20 * var(--size)) calc(20 * var(--size));
+}
+
+.loader::after {
+  content: '';
+  left: 50%;
+  bottom: 0;
+  position: absolute;
+  transform: translateX(-50%);
+  width: calc(64 * var(--size));
+  height: calc(32 * var(--size));
+  border-radius: calc(50 * var(--size)) calc(50 * var(--size)) 0 0;
+  background: var(--color-1);
+}
+
+@keyframes shake {
+  0% {
+    transform: rotate(10deg);
+  }
+  100% {
+    transform: rotate(-10deg);
+  }
+}
+
+@keyframes lightup {
+  0%,
+  20%,
+  40% {
+    opacity: 0;
+  }
+  10%,
+  30%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
