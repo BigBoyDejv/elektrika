@@ -19,7 +19,8 @@ const HERO_SLIDES: HeroSlide[] = [
     line3: 'Kežmarok & Tatry',
     description:
       'Kompletné silnoprúdové a slaboprúdové rozvody pre rodinné domy, byty, apartmány aj firmy od prípojky cez bleskozvod až po revíznu správu.',
-    bgImage: '/hero-bg.webp',
+    bgImage: '/images/hero-electrical.webp',
+    bgPosition: 'object-[84%_center]',
   },
   {
     badge: 'Fotovoltika (FTV) & Smart Home',

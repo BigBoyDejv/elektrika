@@ -54,7 +54,7 @@ export const COMPANY_INFO = {
   addressCountry: 'Slovenská republika',
   workingHours: 'Pondelok – Sobota: 07:00 – 19:00',
   logoUrl: '/logo.png',
-  heroRightBgUrl: '/hero-bg.webp',
+  heroRightBgUrl: '/images/hero-electrical.webp',
   heroLeftOverlayUrl: '/images/service-switchboards.webp',
   aboutImageUrl: '/images/about-electrician.webp',
   projectsBgUrl: '/images/projects-switchboard.webp',
