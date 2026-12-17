@@ -1,114 +1,75 @@
 import React, { useState } from 'react';
 import {
-  CERTIFIED_BRANDS,
   COMPANY_INFO,
   LOCATIONS,
   LocationItem,
   REALIZED_PROJECTS,
 } from '../data/siteData';
-import { ScrollReveal } from './ScrollReveal';
 
 export const ProjectsSection: React.FC = () => {
   return (
     <section
-      className="py-24 bg-[#111827] text-white relative overflow-hidden"
+      className="py-20 lg:py-28 bg-[#0f141e] text-white border-b border-white/10"
       id="realizacie"
     >
-      {/* Top Angled Transition from Slate-50 */}
-      <svg
-        aria-hidden="true"
-        className="absolute top-0 left-0 right-0 w-full h-10 z-20 pointer-events-none"
-        preserveAspectRatio="none"
-        viewBox="0 0 1440 50"
-      >
-        <polygon fill="#f8fafc" points="0,0 1440,0 1440,50" />
-      </svg>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          {/* Left: Grounded Project Reference Ledger */}
+          <div className="lg:col-span-7">
+            <p className="text-sm font-semibold text-[#eab334] mb-3">
+              Ukážky z praxe
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
+              Zrealizované zákazky a referencie
+            </h2>
+            <p className="text-[15px] text-gray-400 leading-relaxed mb-8 max-w-2xl">
+              Za našu prácu hovoria stovky odovzdaných domov, penziónov a prevádzok pod Tatrami a
+              na Spiši. Každý rozvádzač odovzdávame prehľadne popísaný a zrevidovaný.
+            </p>
 
-      {/* Visual background accent */}
-      <div className="absolute inset-0 opacity-15 mix-blend-color-dodge pointer-events-none">
-        <img
-          alt=""
-          aria-hidden="true"
-          className="w-full h-full object-cover"
-          decoding="async"
-          loading="lazy"
-          src={COMPANY_INFO.projectsBgUrl}
-        />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left: Project Listing with Red Checkmarks */}
-          <div className="lg:col-span-6">
-            <ScrollReveal variant="left">
-              <div className="flex items-center gap-2 mb-2 text-[#eab334]">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                  />
-                </svg>
-                <span className="text-xs font-bold uppercase tracking-wider">
-                  Overené realizácie
-                </span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight mb-8">
-                Zrealizované projekty &amp; referencie
-              </h2>
-            </ScrollReveal>
-
-            <ul className="space-y-4 text-xs sm:text-sm text-gray-300">
-              {REALIZED_PROJECTS.map((project, index) => (
-                <ScrollReveal
+            <ul className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {REALIZED_PROJECTS.map((project) => (
+                <li
                   key={project.title}
-                  variant="left"
-                  delayMs={index * 100}
-                  durationMs={680}
+                  className="py-5 flex items-start gap-4"
                 >
-                  <li className="flex items-start gap-3 bg-gray-900/60 hover:bg-gray-900/90 p-3.5 rounded border border-gray-800 hover:border-[#eab334]/50 transition-all duration-300 hover:translate-x-2">
-                    <span className="text-[#eab334] flex-shrink-0 mt-0.5">
-                      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                        <path
-                          clipRule="evenodd"
-                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                          fillRule="evenodd"
-                        />
-                      </svg>
-                    </span>
-                    <div>
-                      <strong className="text-white font-semibold">{project.title}</strong>
-                      <p className="text-xs text-gray-400 mt-0.5">{project.description}</p>
-                    </div>
-                  </li>
-                </ScrollReveal>
+                  <span
+                    aria-hidden="true"
+                    className="w-2 h-2 rounded-full bg-[#eab334] mt-2 flex-shrink-0"
+                  />
+                  <div>
+                    <h3 className="text-base font-semibold text-white leading-snug">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-gray-400 leading-relaxed mt-1">
+                      {project.description}
+                    </p>
+                  </div>
+                </li>
               ))}
             </ul>
           </div>
 
-          {/* Right: Professional Technical Imagery */}
-          <div className="lg:col-span-6">
-            <ScrollReveal variant="right" delayMs={150} durationMs={850}>
-              <div className="relative rounded-lg overflow-hidden border-2 border-gray-700 shadow-2xl group">
-                <img
-                  alt="Dokončený priemyselný rozvádzač"
-                  className="w-full h-[450px] object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  decoding="async"
-                  loading="lazy"
-                  src={COMPANY_INFO.projectsMainUrl}
-                />
-                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 to-transparent p-6">
-                  <p className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">
-                    Kvalita garantovaná STN
-                  </p>
-                  <p className="text-white font-semibold text-sm">
-                    Precízne viazané káblové zväzky, prehľadné označenie obvodov a certifikované
-                    istenie.
-                  </p>
-                </div>
+          {/* Right: Documentary Switchboard Photo (Dark Mode Depth) */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28">
+            <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#151c2a] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_40px_-20px_rgba(0,0,0,0.6)]">
+              <img
+                alt="Dokončený rozvádzač s prehľadne viazanými káblovými zväzkami"
+                className="w-full h-[380px] sm:h-[440px] object-cover"
+                decoding="async"
+                loading="lazy"
+                src={COMPANY_INFO.projectsMainUrl}
+              />
+              <div className="p-5 bg-[#151c2a] border-t border-white/[0.08]">
+                <p className="font-mono text-xs text-[#eab334] mb-1">
+                  STN 33 2000-6 &bull; STN EN 61439
+                </p>
+                <p className="text-sm text-gray-200 leading-relaxed">
+                  Precízne viazané káblové zväzky, čitateľná legenda obvodov a certifikované
+                  istenie pripravené na revíziu.
+                </p>
               </div>
-            </ScrollReveal>
+            </div>
           </div>
         </div>
       </div>
@@ -116,74 +77,64 @@ export const ProjectsSection: React.FC = () => {
   );
 };
 
-const BRAND_TRACK = [
-  ...CERTIFIED_BRANDS,
-  'STN 33 2000-6',
-  'VYHL. 508/2009 Z.Z.',
+const BRAND_SPECS: { name: string; usage: string }[] = [
+  {
+    name: 'Hager',
+    usage: 'Domové a priemyselné rozvádzače, modulárne prístroje',
+  },
+  {
+    name: 'Schneider Electric',
+    usage: 'Ističe, prúdové chrániče a priemyselné spínanie',
+  },
+  {
+    name: 'Legrand',
+    usage: 'Vypínače, zásuvky, dátové a slaboprúdové prvky',
+  },
+  {
+    name: 'Eaton',
+    usage: 'Ochrana obvodov, prepäťové ochrany a stýkače',
+  },
+  {
+    name: 'OBO Bettermann',
+    usage: 'Káblové žľaby, nosné trasy a bleskozvodový materiál',
+  },
+  {
+    name: 'Schrack Technik',
+    usage: 'Rozvádzačové skrine, káblové príslušenstvo a priemyselné komponenty',
+  },
 ];
 
 export const BrandsSection: React.FC = () => {
   return (
-    <section className="py-16 bg-white border-b border-gray-200 overflow-hidden">
+    <section className="py-16 lg:py-20 bg-white border-b border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ScrollReveal variant="up" className="text-center max-w-xl mx-auto mb-10">
-          <div className="w-10 h-10 mx-auto mb-2 text-[#eab334] flex items-center justify-center">
-            <svg aria-hidden="true" className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-              />
-            </svg>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-950 tracking-tight mb-3">
+              Materiál, za ktorým si stojíme
+            </h2>
+            <p className="text-sm sm:text-[15px] text-gray-600 leading-relaxed">
+              Do rozvádzačov a stien montujeme len osvedčené komponenty s atestom pre SR a plnou
+              zárukou výrobcu. Šetriť na ističoch alebo kábloch sa pri elektrine nevypláca.
+            </p>
           </div>
-          <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">
-            Overení výrobcovia &amp; štandardy
-          </p>
-          <h2 className="text-xl sm:text-2xl font-black text-gray-900 uppercase">
-            Certifikované komponenty
-          </h2>
-          <div className="w-12 h-1 bg-[#eab334] rounded-full mx-auto mt-2" />
-        </ScrollReveal>
 
-        {/* Contained Seamless Infinite Marquee (max-w-5xl so it's not overly wide) */}
-        <div className="relative max-w-5xl mx-auto overflow-hidden py-5 bg-slate-50/90 rounded-2xl border border-gray-200/90">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-slate-50 to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-slate-50 to-transparent z-10" />
-
-          <div className="animate-marquee flex">
-            <div className="flex shrink-0 items-center gap-5 pr-5">
-              {BRAND_TRACK.map((brand, idx) => (
+          <div className="lg:col-span-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-black/[0.08] rounded-xl overflow-hidden">
+              {BRAND_SPECS.map((brand) => (
                 <div
-                  key={`track1-${brand}-${idx}`}
-                  className="flex-shrink-0 px-7 py-3.5 rounded-xl border border-gray-200 bg-white font-black text-sm text-gray-700 tracking-wider hover:border-[#eab334] hover:text-[#b58310] hover:-translate-y-0.5 transition-all shadow-sm cursor-default"
+                  key={brand.name}
+                  className="p-5 border-r border-b border-black/[0.08] bg-white"
                 >
-                  {brand}
-                </div>
-              ))}
-            </div>
-            <div className="flex shrink-0 items-center gap-5 pr-5" aria-hidden="true">
-              {BRAND_TRACK.map((brand, idx) => (
-                <div
-                  key={`track2-${brand}-${idx}`}
-                  className="flex-shrink-0 px-7 py-3.5 rounded-xl border border-gray-200 bg-white font-black text-sm text-gray-700 tracking-wider hover:border-[#eab334] hover:text-[#b58310] hover:-translate-y-0.5 transition-all shadow-sm cursor-default"
-                >
-                  {brand}
+                  <h3 className="font-bold text-base text-gray-950 mb-1">{brand.name}</h3>
+                  <p className="text-xs sm:text-[13px] text-gray-600 leading-relaxed">
+                    {brand.usage}
+                  </p>
                 </div>
               ))}
             </div>
           </div>
         </div>
-
-        <ScrollReveal variant="up" delayMs={200}>
-          <div className="mt-8 p-4 bg-[#eab334]/10 rounded-xl border border-[#eab334]/35 max-w-3xl mx-auto text-center">
-            <p className="text-xs text-gray-800 font-medium">
-              <strong className="font-bold text-[#a6760c]">Záruka a bezpečnosť:</strong> Používame
-              výhradne originálne komponenty spĺňajúce prísne STN/EN normy so zárukou výrobcu a
-              atestom pre Slovenskú republiku.
-            </p>
-          </div>
-        </ScrollReveal>
       </div>
     </section>
   );
@@ -193,84 +144,116 @@ export const RegionsSection: React.FC = () => {
   const [selectedLoc, setSelectedLoc] = useState<LocationItem>(LOCATIONS[0]);
 
   return (
-    <section className="py-16 bg-slate-50 border-b border-gray-200" id="lokality">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <ScrollReveal variant="up">
-          <p className="text-xs font-bold text-[#c8931a] uppercase tracking-wider mb-1">
-            Pôsobenie firmy
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-black text-gray-900 uppercase mb-2">
-            Lokality v regióne Tatier a Spiša
-          </h2>
-          <p className="text-sm text-gray-600 max-w-2xl mx-auto mb-6">
-            Sídlo máme v Spišskej Belej, no flexibilne vyrážame na zákazky a priemyselné montáže po
-            celom východnom a strednom Slovensku. Kliknite na mesto pre informácie o lokalite:
-          </p>
-        </ScrollReveal>
+    <section className="py-16 lg:py-20 bg-[#f7f7f5] border-b border-stone-200" id="lokality">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Left: Regional Summary & Selected Town Detail */}
+          <div className="lg:col-span-5">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-950 tracking-tight mb-3">
+              Kde pôsobíme najčastejšie
+            </h2>
+            <p className="text-sm sm:text-[15px] text-gray-600 leading-relaxed mb-6">
+              Denne jazdíme po okresoch Kežmarok, Poprad, Vysoké Tatry a Stará Ľubovňa — pri
+              väčších projektoch po celom Slovensku.
+            </p>
 
-        {/* Interactive ETA notification banner */}
-        <ScrollReveal variant="zoom" delayMs={100}>
-          <div
-            key={selectedLoc.city}
-            id="location-eta-card"
-            role="status"
-            aria-live="polite"
-            className="animate-fade-in mb-6 inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[#eab334] text-gray-950 font-bold text-xs shadow-lg transition-all"
-          >
-            <svg
-              aria-hidden="true"
-              className="w-4 h-4 flex-shrink-0 animate-pulse"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
+            <div
+              id="location-eta-card"
+              role="status"
+              aria-live="polite"
+              className="p-5 rounded-xl bg-white border border-black/[0.08]"
             >
-              <path
-                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-              />
-              <path
-                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-              />
-            </svg>
-            <span id="location-eta-text">
-              {selectedLoc.city} ({selectedLoc.eta}) – {selectedLoc.note}
-            </span>
+              <h3 className="font-bold text-base text-gray-950 mb-1.5">{selectedLoc.city}</h3>
+              <p id="location-eta-text" className="text-sm text-gray-600 leading-relaxed">
+                {selectedLoc.note}
+              </p>
+            </div>
           </div>
-        </ScrollReveal>
 
-        {/* Location Badges with click triggers */}
-        <ScrollReveal variant="up" delayMs={180}>
-          <div
-            className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto"
-            id="location-pills"
-            role="group"
-            aria-label="Výber lokality"
-          >
-            {LOCATIONS.map((loc) => {
-              const isSelected = selectedLoc.city === loc.city;
-              return (
-                <button
-                  key={loc.city}
-                  type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => setSelectedLoc(loc)}
-                  className={
-                    isSelected
-                      ? 'location-btn px-4 py-2 bg-gray-950 text-[#eab334] border-2 border-[#eab334] font-extrabold text-xs rounded-full shadow-md cursor-pointer transition-all hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#eab334]'
-                      : 'location-btn px-4 py-2 bg-white text-gray-800 font-semibold text-xs rounded-full border border-gray-200 shadow-sm hover:border-[#eab334] hover:text-gray-950 cursor-pointer transition-all hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#eab334]'
-                  }
-                >
-                  {loc.city}
-                </button>
-              );
-            })}
+          {/* Right: Clean Clickable Town List */}
+          <div className="lg:col-span-7">
+            <div
+              className="grid grid-cols-2 sm:grid-cols-3 gap-2.5"
+              id="location-pills"
+              role="group"
+              aria-label="Výber lokality"
+            >
+              {LOCATIONS.map((loc) => {
+                const isSelected = selectedLoc.city === loc.city;
+                return (
+                  <button
+                    key={loc.city}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedLoc(loc)}
+                    className={
+                      isSelected
+                        ? 'px-4 py-3 min-h-[44px] text-left bg-gray-950 text-white border border-gray-950 font-semibold text-xs sm:text-sm rounded-lg cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#eab334]'
+                        : 'px-4 py-3 min-h-[44px] text-left bg-white text-gray-800 font-medium text-xs sm:text-sm rounded-lg border border-black/[0.08] hover:border-gray-900 hover:text-gray-950 cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#eab334]'
+                    }
+                  >
+                    {loc.city}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </ScrollReveal>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const PROCESS_STEPS: { step: string; title: string; text: string }[] = [
+  {
+    step: '01',
+    title: 'Obhliadka a konzultácia',
+    text: 'Prejdeme si vašu stavbu alebo projektovú dokumentáciu a navrhneme najvhodnejšie technické riešenie.',
+  },
+  {
+    step: '02',
+    title: 'Presná cenová ponuka',
+    text: 'Pripravíme jasný rozpočet materiálu, práce a záväzný termín realizácie bez skrytých položiek.',
+  },
+  {
+    step: '03',
+    title: 'Odborná realizácia',
+    text: 'Práce vykonáme podľa platných noriem STN s dôrazom na čisté zapojenie rozvádzača a prehľadné označenie.',
+  },
+  {
+    step: '04',
+    title: 'Revízia a odovzdanie',
+    text: 'Vykonáme všetky merania, odovzdáme revíznu správu potrebnú ku kolaudácii a zaškolíme obsluhu.',
+  },
+];
+
+export const ProcessSection: React.FC = () => {
+  return (
+    <section className="py-16 lg:py-20 bg-white border-b border-black/[0.08]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-xl mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold text-gray-950 tracking-tight mb-2">
+            Ako prebieha spolupráca
+          </h2>
+          <p className="text-sm sm:text-[15px] text-gray-600 leading-relaxed">
+            Štyri jasné kroky od prvého telefonátu až po hotovú a zrevidovanú elektroinštaláciu.
+          </p>
+        </div>
+
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {PROCESS_STEPS.map((item) => (
+            <li
+              key={item.step}
+              className="p-6 rounded-xl bg-[#f7f7f5] border border-black/[0.08] flex flex-col"
+            >
+              <span className="font-mono tabular-nums text-xs font-bold text-[#9a6b06] mb-3">
+                {item.step}
+              </span>
+              <h3 className="text-base font-bold text-gray-950 mb-2">{item.title}</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">{item.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

@@ -8,6 +8,7 @@ interface HeroSlide {
   line3: string;
   description: string;
   bgImage: string;
+  bgPosition?: string;
 }
 
 const HERO_SLIDES: HeroSlide[] = [
@@ -17,17 +18,18 @@ const HERO_SLIDES: HeroSlide[] = [
     highlight: '& Revízie do 1000V',
     line3: 'Kežmarok & Tatry',
     description:
-      'Kompletné silnoprúdové a slaboprúdové rozvody pre rodinné domy, byty, apartmány aj firmy pod vedením Mariána Miklasa. Od prípojky cez bleskozvod až po revíznu správu.',
-    bgImage: '/hero-bg.jpg',
+      'Kompletné silnoprúdové a slaboprúdové rozvody pre rodinné domy, byty, apartmány aj firmy od prípojky cez bleskozvod až po revíznu správu.',
+    bgImage: '/hero-bg.webp',
   },
   {
     badge: 'Fotovoltika (FTV) & Smart Home',
     line1: 'Fotovoltika (FTV)',
     highlight: '& Smart Home',
-    line3: 'Pre Váš Domov',
+    line3: 'Pre váš domov',
     description:
       'Montáž fotovoltických elektrární na kľúč s batériovým úložiskom a inteligentné riadenie domácnosti (Smart Home) pre úsporu energie a maximálny komfort.',
-    bgImage: '/hero-bg.jpg',
+    bgImage: '/images/hero-solar.webp',
+    bgPosition: 'object-[86%_center]',
   },
   {
     badge: 'Licencia technickej služby (SBS)',
@@ -36,13 +38,15 @@ const HERO_SLIDES: HeroSlide[] = [
     line3: 'Systémy',
     description:
       'Certifikovaná montáž moderných IP kamerových systémov (CCTV) a elektronických alarmov pre spoľahlivú ochranu vášho domu, penziónu či firemného areálu.',
-    bgImage: '/hero-bg.jpg',
+    bgImage: '/images/hero-security.webp',
+    bgPosition: 'object-[76%_center]',
   },
 ];
 
 export const HeroSection: React.FC = () => {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [userInteracted, setUserInteracted] = useState(false);
   const bgParallaxRef = useRef<HTMLDivElement | null>(null);
   const overlayParallaxRef = useRef<HTMLImageElement | null>(null);
 
@@ -76,21 +80,33 @@ export const HeroSection: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || userInteracted) return;
     const timer = window.setTimeout(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 6000);
     return () => window.clearTimeout(timer);
-  }, [activeSlide, isPaused]);
+  }, [activeSlide, isPaused, userInteracted]);
 
   const current = HERO_SLIDES[activeSlide];
 
   const handlePrev = () => {
+    setUserInteracted(true);
     setActiveSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   };
 
   const handleNext = () => {
+    setUserInteracted(true);
     setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      handlePrev();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      handleNext();
+    }
   };
 
   return (
@@ -101,10 +117,11 @@ export const HeroSection: React.FC = () => {
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
-      className="relative min-h-[92vh] flex items-center pt-24 pb-20 bg-[#0a0f1d] overflow-hidden"
+      onKeyDown={handleKeyDown}
+      className="relative min-h-[100dvh] flex items-center pt-24 pb-16 bg-[#0a0f1d] overflow-hidden"
       id="domov"
     >
-      {/* Right Background: Single consistent electrical panel photo with subtle parallax */}
+      {/* Right Background: Per-slide electrical imagery with smooth crossfade & parallax */}
       <div
         ref={bgParallaxRef}
         className="absolute inset-0 z-0 bg-[#0f172a] overflow-hidden will-change-transform"
@@ -112,13 +129,19 @@ export const HeroSection: React.FC = () => {
           transform: 'translate3d(0, 0px, 0) scale(1.05)',
         }}
       >
-        <img
-          alt="Elektrikár s tabletom pri priemyselnom rozvádzači"
-          className="w-full h-full object-cover object-right md:object-center"
-          decoding="sync"
-          fetchPriority="high"
-          src="/hero-bg.jpg"
-        />
+        {HERO_SLIDES.map((slide, idx) => (
+          <img
+            key={slide.bgImage}
+            alt={slide.badge}
+            className={`absolute inset-0 w-full h-full object-cover ${
+              slide.bgPosition ?? 'object-right md:object-center'
+            } transition-opacity duration-700 ease-out ${
+              idx === activeSlide ? 'opacity-100' : 'opacity-0'
+            }`}
+            decoding={idx === 0 ? 'sync' : 'async'}
+            src={slide.bgImage}
+          />
+        ))}
         <div className="absolute inset-0 bg-black/25 pointer-events-none" />
       </div>
 
@@ -177,26 +200,50 @@ export const HeroSection: React.FC = () => {
       </svg>
 
       {/* Hero Foreground Content with Animated Slide Transitions */}
-      <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24 w-full">
-        <div className="max-w-2xl">
-          <div className="h-[250px] sm:h-[310px] lg:h-[340px] flex flex-col justify-center mb-5 sm:mb-6 overflow-hidden">
-            <div key={activeSlide} className="animate-hero-slide">
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight leading-[1.08] mb-4 sm:mb-5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
-                {current.line1} <br />
-                <span className="text-gray-950 drop-shadow-none">{current.highlight}</span> <br />
-                {current.line3}
+      <div className="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-20 w-full">
+        <div className="max-w-xl md:max-w-[52%] lg:max-w-[53%] xl:max-w-[590px]">
+          <div className="min-h-[240px] sm:min-h-[290px] lg:min-h-[310px] flex flex-col justify-center mb-6">
+            <div key={activeSlide}>
+              <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-[3.35rem] font-bold text-gray-950 uppercase tracking-tight leading-[1.06] mb-4 sm:mb-5">
+                <span className="block overflow-hidden py-0.5">
+                  <span
+                    className="block animate-hero-line"
+                    style={{ animationDelay: '0ms' }}
+                  >
+                    {current.line1}
+                  </span>
+                </span>
+                <span className="block overflow-hidden py-0.5">
+                  <span
+                    className="block animate-hero-line text-white drop-shadow-[0_2px_10px_rgba(10,15,29,0.42)]"
+                    style={{ animationDelay: '75ms' }}
+                  >
+                    {current.highlight}
+                  </span>
+                </span>
+                <span className="block overflow-hidden py-0.5">
+                  <span
+                    className="block animate-hero-line"
+                    style={{ animationDelay: '150ms' }}
+                  >
+                    {current.line3}
+                  </span>
+                </span>
               </h1>
 
-              <p className="text-sm sm:text-lg text-white leading-relaxed font-medium max-w-lg drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
+              <p
+                className="animate-hero-copy text-sm sm:text-base lg:text-[17px] text-gray-950/90 leading-relaxed font-medium max-w-lg"
+                style={{ animationDelay: '210ms' }}
+              >
                 {current.description}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mb-8 sm:mb-10">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mb-8 sm:mb-9">
             <a
-              className="btn-shimmer inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gray-950 hover:bg-gray-900 active:scale-95 text-amber-400 font-black text-xs uppercase tracking-wider rounded-xl shadow-xl transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white group"
-              href="#kariera"
+              className="btn-shimmer inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gray-950 hover:bg-gray-900 active:scale-95 text-[#f5c042] font-extrabold text-xs uppercase tracking-wider rounded-xl shadow-xl transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white group"
+              href="#dopyt"
             >
               <span>Nezáväzná cenová ponuka</span>
               <svg
@@ -222,13 +269,13 @@ export const HeroSection: React.FC = () => {
           </div>
 
           {/* Slider Controls + Progress Indicators */}
-          <div className="flex items-center gap-4 mb-8">
+          <div className="flex items-center gap-4 mb-7">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handlePrev}
                 aria-label="Predchádzajúci slide"
-                className="w-9 h-9 rounded-full bg-gray-950/70 hover:bg-amber-500 hover:text-gray-950 text-white border border-white/15 flex items-center justify-center transition-all cursor-pointer active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="w-9 h-9 rounded-full bg-gray-950/80 hover:bg-gray-950 text-white border border-gray-950/20 flex items-center justify-center transition-all cursor-pointer active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -243,7 +290,7 @@ export const HeroSection: React.FC = () => {
                 type="button"
                 onClick={handleNext}
                 aria-label="Ďalší slide"
-                className="w-9 h-9 rounded-full bg-gray-950/70 hover:bg-amber-500 hover:text-gray-950 text-white border border-white/15 flex items-center justify-center transition-all cursor-pointer active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="w-9 h-9 rounded-full bg-gray-950/80 hover:bg-gray-950 text-white border border-gray-950/20 flex items-center justify-center transition-all cursor-pointer active:scale-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -263,18 +310,25 @@ export const HeroSection: React.FC = () => {
                   <button
                     key={s.line1}
                     type="button"
-                    onClick={() => setActiveSlide(idx)}
+                    onClick={() => {
+                      setUserInteracted(true);
+                      setActiveSlide(idx);
+                    }}
                     aria-label={`Prejsť na slide ${idx + 1}: ${s.line1}`}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`h-2 rounded-full overflow-hidden cursor-pointer transition-[width] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-                      isActive ? 'w-11 bg-gray-950/30' : 'w-3.5 bg-gray-950/25 hover:bg-gray-950/45'
+                    className={`h-2 rounded-full overflow-hidden cursor-pointer transition-[width] duration-300 ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-950 ${
+                      isActive ? 'w-11 bg-gray-950/25' : 'w-3.5 bg-gray-950/25 hover:bg-gray-950/45'
                     }`}
                   >
                     {isActive && (
                       <div
                         key={`bar-${activeSlide}`}
-                        style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
-                        className="h-full w-full bg-white rounded-full animate-slide-progress"
+                        style={{
+                          animationPlayState: isPaused || userInteracted ? 'paused' : 'running',
+                        }}
+                        className={`h-full w-full bg-gray-950 rounded-full ${
+                          userInteracted ? '' : 'animate-slide-progress'
+                        }`}
                       />
                     )}
                   </button>
@@ -283,32 +337,28 @@ export const HeroSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-4 pt-6 border-t border-gray-950/15 max-w-lg">
+          <div className="grid grid-cols-3 gap-4 pt-5 border-t border-gray-950/20 max-w-lg">
             <div>
-              <p className="text-2xl font-black text-gray-950">Od r. 2008</p>
-              <p className="text-xs text-gray-900/85 font-semibold">Pôsobenie na trhu</p>
+              <p className="font-display tabular-nums text-xl sm:text-2xl font-bold tracking-tight text-gray-950">
+                Od r. 2008
+              </p>
+              <p className="text-xs text-gray-950/80 font-medium mt-0.5">Pôsobenie na trhu</p>
             </div>
             <div>
-              <p className="text-2xl font-black text-white drop-shadow-sm">do 1000 V</p>
-              <p className="text-xs text-gray-900/85 font-semibold">Revízie &amp; elektropráce</p>
+              <p className="font-display tabular-nums text-xl sm:text-2xl font-bold tracking-tight text-gray-950">
+                do 1000 V
+              </p>
+              <p className="text-xs text-gray-950/80 font-medium mt-0.5">Revízie &amp; elektropráce</p>
             </div>
             <div>
-              <p className="text-2xl font-black text-white drop-shadow-sm">FTV &amp; Smart</p>
-              <p className="text-xs text-gray-900/85 font-semibold">Moderné technológie</p>
+              <p className="font-display text-xl sm:text-2xl font-bold tracking-tight text-gray-950">
+                FTV &amp; Smart
+              </p>
+              <p className="text-xs text-gray-950/80 font-medium mt-0.5">Moderné technológie</p>
             </div>
           </div>
         </div>
       </div>
-
-      {/* Subtle Angled Bottom Transition into White Section */}
-      <svg
-        aria-hidden="true"
-        className="absolute bottom-0 left-0 right-0 w-full h-10 sm:h-14 z-30 pointer-events-none"
-        preserveAspectRatio="none"
-        viewBox="0 0 1440 60"
-      >
-        <polygon fill="#ffffff" points="0,60 1440,12 1440,60" />
-      </svg>
     </section>
   );
 };

@@ -1,5 +1,4 @@
-import { useEffect, useState } from 'react';
-import { Agentation } from 'agentation';
+import { useState } from 'react';
 import { DemandOption } from './data/siteData';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -7,6 +6,7 @@ import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
 import {
   BrandsSection,
+  ProcessSection,
   ProjectsSection,
   RegionsSection,
 } from './components/ProjectsBrandsRegions';
@@ -21,28 +21,6 @@ export function App() {
   const [selectedDemandType, setSelectedDemandType] = useState<DemandOption>(
     'Cenová ponuka: Elektroinštalácia (Dom / Byt / Hala)'
   );
-  const [isLoading, setIsLoading] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
-  const [loaderVisible, setLoaderVisible] = useState(isLoading);
-
-  useEffect(() => {
-    if (!isLoading) return;
-
-    const fadeTimer = window.setTimeout(() => {
-      setIsLoading(false);
-    }, 750);
-
-    const removeTimer = window.setTimeout(() => {
-      setLoaderVisible(false);
-    }, 1250);
-
-    return () => {
-      window.clearTimeout(fadeTimer);
-      window.clearTimeout(removeTimer);
-    };
-  }, []);
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -53,19 +31,6 @@ export function App() {
         Preskočiť na hlavný obsah
       </a>
 
-      {loaderVisible && (
-        <div
-          role="status"
-          aria-label="Načítavam stránku"
-          aria-hidden={!isLoading}
-          className={`fixed inset-0 z-[100] bg-[#0a0f1d] flex flex-col items-center justify-center transition-opacity duration-500 ease-out ${
-            isLoading ? 'opacity-100' : 'opacity-0 pointer-events-none'
-          }`}
-        >
-          <span className="loader" />
-        </div>
-      )}
-
       <Header />
       <main id="hlavny-obsah" className="flex-1">
         <HeroSection />
@@ -74,6 +39,7 @@ export function App() {
         <ProjectsSection />
         <BrandsSection />
         <RegionsSection />
+        <ProcessSection />
         <CareerDemandSection
           selectedDemandType={selectedDemandType}
           onSelectDemandType={setSelectedDemandType}
@@ -82,7 +48,6 @@ export function App() {
       </main>
       <Footer />
       <QuickContactWidget />
-      {import.meta.env.DEV && <Agentation endpoint="http://localhost:4747" />}
     </div>
   );
 }

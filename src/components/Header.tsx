@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { COMPANY_INFO } from '../data/siteData';
 import { BrandLogo } from './BrandLogo';
 
 const NAV_ITEMS = [
@@ -6,7 +7,7 @@ const NAV_ITEMS = [
   { href: '#o-nas', id: 'o-nas', label: 'O nás' },
   { href: '#sluzby', id: 'sluzby', label: 'Služby' },
   { href: '#realizacie', id: 'realizacie', label: 'Realizácie' },
-  { href: '#kariera', id: 'kariera', label: 'Dopyt' },
+  { href: '#dopyt', id: 'dopyt', label: 'Dopyt' },
 ];
 
 const SECTION_IDS = [...NAV_ITEMS.map((i) => i.id), 'kontakt'];
@@ -76,10 +77,10 @@ export const Header: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
         scrolled
           ? 'bg-[#0a0f1d]/95 backdrop-blur-xl shadow-2xl shadow-black/50 border-b border-white/10'
-          : 'bg-[#0d121f]/95 backdrop-blur-md border-b border-gray-800/80'
+          : 'bg-[#0d121f]/95 backdrop-blur-md border-b border-white/[0.08]'
       }`}
     >
       {/* Scroll Progress Bar */}
@@ -134,13 +135,35 @@ export const Header: React.FC = () => {
 
             <div className="flex items-center gap-3">
               <a
+                href={COMPANY_INFO.phoneHref}
+                className="hidden xl:inline-flex items-center gap-2 px-3 py-2 text-sm font-mono tabular-nums font-semibold text-gray-200 hover:text-[#eab334] rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#eab334]"
+                aria-label={`Zavolať ${COMPANY_INFO.phoneDisplay}`}
+              >
+                <svg
+                  aria-hidden="true"
+                  className="w-4 h-4 text-[#eab334] flex-shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>{COMPANY_INFO.phoneShort}</span>
+              </a>
+
+              <a
                 aria-label="Kontaktovať EL-Mik elektro"
-                className="btn-shimmer hidden lg:inline-flex items-center gap-2.5 px-6 py-3 text-sm font-extrabold tracking-wide text-gray-950 bg-[#eab334] hover:bg-[#f5c042] active:scale-95 rounded-lg transition-all shadow-lg shadow-amber-500/20 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#eab334]"
+                className="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] text-sm font-bold text-gray-950 bg-[#eab334] hover:bg-[#f5c042] active:scale-[0.98] rounded-lg transition-colors shadow-md cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#eab334]"
                 href="#kontakt"
               >
-                {/* Calendar & Clock Icon matching reference */}
                 <svg
-                  className="w-5 h-5 flex-shrink-0 text-gray-950"
+                  aria-hidden="true"
+                  className="w-4 h-4 flex-shrink-0 text-gray-950"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2.1"
@@ -160,24 +183,39 @@ export const Header: React.FC = () => {
                 aria-label={mobileMenuOpen ? 'Zavrieť mobilné menu' : 'Otvoriť mobilné menu'}
                 aria-expanded={mobileMenuOpen}
                 aria-controls="mobile-nav"
-                className="lg:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#eab334]"
+                className="lg:hidden relative w-11 h-11 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#eab334]"
               >
-                <svg aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  {mobileMenuOpen ? (
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  ) : (
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M4 6h16M4 12h16M4 18h16"
-                    />
-                  )}
+                <svg
+                  aria-hidden="true"
+                  className={`w-6 h-6 absolute transition-all duration-200 ${
+                    mobileMenuOpen ? 'opacity-0 scale-75 blur-[2px]' : 'opacity-100 scale-100 blur-0'
+                  }`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+                <svg
+                  aria-hidden="true"
+                  className={`w-6 h-6 absolute transition-all duration-200 ${
+                    mobileMenuOpen ? 'opacity-100 scale-100 blur-0' : 'opacity-0 scale-75 blur-[2px]'
+                  }`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
                 </svg>
               </button>
             </div>
@@ -201,9 +239,15 @@ export const Header: React.FC = () => {
               </a>
             ))}
             <a
+              href={COMPANY_INFO.phoneHref}
+              className="mt-2 px-4 py-3 text-sm font-mono tabular-nums font-bold text-[#eab334] bg-white/[0.06] hover:bg-white/10 rounded-lg flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>Zavolať: {COMPANY_INFO.phoneDisplay}</span>
+            </a>
+            <a
               href="#kontakt"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-2 px-4 py-3 text-sm font-extrabold text-gray-950 bg-[#eab334] hover:bg-[#f5c042] rounded-lg flex items-center justify-center gap-2 shadow-md transition-colors"
+              className="mt-2 px-4 py-3 text-sm font-bold text-gray-950 bg-[#eab334] hover:bg-[#f5c042] rounded-lg flex items-center justify-center gap-2 shadow-md transition-colors"
             >
               <svg
                 className="w-4 h-4 flex-shrink-0 text-gray-950"
