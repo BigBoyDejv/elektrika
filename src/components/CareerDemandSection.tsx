@@ -70,6 +70,8 @@ export const CareerDemandSection: React.FC<CareerDemandSectionProps> = ({
         },
         body: JSON.stringify({
           _subject: `Nový dopyt z webu: ${selectedDemandType}`,
+          _replyto: email.trim(),
+          _captcha: 'false',
           _template: 'table',
           Meno: name.trim(),
           Telefón: phone.trim(),
